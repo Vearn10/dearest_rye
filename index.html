@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff1f5">
+
+    <title>For Rye | A Letter From My Heart</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #e879a5;
+            --dark-pink: #be497a;
+            --soft-pink: #fff1f5;
+            --cream: #fffaf7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff1f5;
+            color: #704b5a;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Background */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(circle at 15% 20%, #ffe0ec 0, transparent 35%),
+                radial-gradient(circle at 85% 80%, #fbcfe8 0, transparent 35%),
+                linear-gradient(135deg, #fff7f9, #ffeaf1, #fff5f7);
+        }
+
+        .background::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: .3;
+            background-image: radial-gradient(#e879a5 0.7px, transparent 0.7px);
+            background-size: 25px 25px;
+        }
+
+        /* Decorative particles */
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 30;
+            animation: float 8s linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: .8;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 20px;
+            position: relative;
+        }
+
+        .intro {
+            text-align: center;
+            animation: fadeIn 1.5s ease;
+            z-index: 2;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Envelope */
+
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 215px;
+            margin: 55px auto 35px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .envelope {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            background: #f9a8c9;
+            border-radius: 5px;
+            box-shadow: 0 20px 45px rgba(190, 73, 122, .20);
+        }
+
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: #f7b4cf;
+            border-radius: 5px;
+        }
+
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid #ed83b0;
+            border-right: 160px solid #e879a5;
+            border-top: 110px solid transparent;
+            z-index: 3;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 125px solid #dc6999;
+            transform-origin: top;
+            transition: transform .8s ease;
+            z-index: 5;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-seal {
+            position: absolute;
+            top: 83px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 6;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #c94d82;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            box-shadow: 0 4px 12px #b83e7560;
+            transition: .5s;
+        }
+
+        .envelope.open .envelope-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(.3);
+        }
+
+        .envelope-paper {
+            position: absolute;
+            background: #fffaf7;
+            width: 90%;
+            height: 85%;
+            left: 5%;
+            bottom: 5px;
+            border-radius: 5px;
+            transition: .9s ease;
+            z-index: 2;
+        }
+
+        .envelope.open .envelope-paper {
+            transform: translateY(-125px);
+        }
+
+        /* Buttons */
+
+        .primary-btn {
+            background: linear-gradient(135deg, #e879a5, #c94d82);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 50px;
+            box-shadow: 0 8px 25px #d45b8c40;
+            transition: .3s;
+            font-size: 13px;
+            letter-spacing: .5px;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px #d45b8c60;
+        }
+
+        /* Letter overlay */
+
+        .letter-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(74, 35, 53, .38);
+            backdrop-filter: blur(9px);
+            opacity: 0;
+            visibility: hidden;
+            transition: .5s;
+        }
+
+        .letter-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .letter-card {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--cream);
+            border-radius: 14px;
+            padding: 48px 55px;
+            box-shadow: 0 25px 90px rgba(90, 30, 55, .2);
+            transform: translateY(35px) scale(.96);
+            transition: .5s ease;
+            scrollbar-width: thin;
+            scrollbar-color: #e8a0bb transparent;
+        }
+
+        .letter-overlay.show .letter-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .letter-card::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid #f3d4df;
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        .letter-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .letter-paragraph {
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            line-height: 2.05;
+            color: #705560;
+            margin-bottom: 19px;
+            text-align: justify;
+        }
+
+        .letter-paragraph strong {
+            color: #bd527f;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            position: sticky;
+            float: right;
+            top: 0;
+            z-index: 5;
+            width: 35px;
+            height: 35px;
+            background: #fff0f5;
+            color: #c94d82;
+            border-radius: 50%;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: .3s;
+        }
+
+        .close-btn:hover {
+            background: #f9d1e1;
+            transform: rotate(90deg);
+        }
+
+        /* THREE PICTURE GALLERY */
+
+        .gallery-section {
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .gallery-heading {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .gallery-heading h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 35px;
+            color: #c94d82;
+        }
+
+        .gallery-heading p {
+            font-size: 11px;
+            color: #bd8299;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            align-items: start;
+        }
+
+        .photo-item {
+            text-align: center;
+        }
+
+        .photo-frame {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 3 / 4;
+            border: 5px solid white;
+            border-radius: 12px;
+            background: #fce7f3;
+            box-shadow: 0 5px 18px rgba(190, 73, 122, .13);
+            transition: .4s ease;
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-6px) rotate(-1deg);
+            box-shadow: 0 12px 25px rgba(190, 73, 122, .2);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .5s ease;
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.08);
+        }
+
+        .photo-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 19px;
+            color: #c94d82;
+            margin-top: 10px;
+        }
+
+        /* Final message */
+
+        .final-message {
+            background: linear-gradient(135deg, #fff0f5, #ffe3ed);
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: 35px;
+            border: 1px solid #f6d1df;
+        }
+
+        .final-message h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 34px;
+            color: #c94d82;
+        }
+
+        .divider {
+            color: #e58aad;
+            letter-spacing: 8px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        /* Footer */
+
+        .footer {
+            color: #bd7290;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 600px) {
+
+            .letter-card {
+                padding: 42px 27px;
+                max-height: 88vh;
+            }
+
+            .letter-paragraph {
+                font-size: 14px;
+                line-height: 1.95;
+            }
+
+            .envelope-wrapper {
+                width: 280px;
+                height: 190px;
+            }
+
+            .envelope-front {
+                border-left-width: 140px;
+                border-right-width: 140px;
+            }
+
+            .envelope-flap {
+                border-left-width: 140px;
+                border-right-width: 140px;
+            }
+
+            .photo-gallery {
+                gap: 7px;
+            }
+
+            .photo-frame {
+                border-width: 3px;
+                border-radius: 8px;
+            }
+
+            .photo-caption {
+                font-size: 16px;
+            }
+
+            .gallery-heading h3 {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .letter-card {
+                padding: 38px 20px;
+            }
+
+            .photo-gallery {
+                gap: 5px;
+            }
+
+            .photo-caption {
+                font-size: 14px;
+            }
+        }
+
+
+        /* Photo preview lightbox */
+        .photo-frame {
+            cursor: zoom-in;
+        }
+
+        .photo-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            background: rgba(40, 15, 28, 0.88);
+            backdrop-filter: blur(12px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity .35s ease, visibility .35s ease;
+        }
+
+        .photo-lightbox.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .lightbox-content {
+            position: relative;
+            width: min(900px, 100%);
+            max-height: 85vh;
+            text-align: center;
+            transform: scale(.85);
+            transition: transform .4s ease;
+        }
+
+        .photo-lightbox.active .lightbox-content {
+            transform: scale(1);
+        }
+
+        .lightbox-content img {
+            display: block;
+            max-width: 100%;
+            max-height: 75vh;
+            width: auto;
+            height: auto;
+            margin: 0 auto;
+            object-fit: contain;
+            border: 6px solid white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+        }
+
+        .lightbox-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 30px;
+            color: #ffe4ef;
+            margin-top: 18px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -48px;
+            right: 0;
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 35px;
+            line-height: 1;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            transition: .3s;
+        }
+
+        .lightbox-close:hover {
+            color: #f9a8d4;
+            transform: rotate(90deg);
+        }
+
+        @media (max-width: 600px) {
+            .lightbox-content img {
+                max-height: 70vh;
+            }
+
+            .lightbox-caption {
+                font-size: 25px;
+            }
+
+            .lightbox-close {
+                right: 2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <!-- MAIN SCREEN -->
+    <main class="main-container">
+
+        <section class="intro">
+
+            <p class="uppercase text-xs tracking-[5px] text-pink-500 mb-5">
+                A letter from the heart
+            </p>
+
+            <h1 class="script text-6xl md:text-7xl text-pink-700 mb-4">
+                For My Dearest Rye
+            </h1>
+
+            <p class="serif italic text-gray-500 text-sm md:text-base">
+                There are things I wish I could say in person...
+            </p>
+
+            <!-- ENVELOPE -->
+            <div class="envelope-wrapper" id="envelopeWrapper">
+
+                <div class="envelope" id="envelope">
+
+                    <div class="envelope-back"></div>
+
+                    <div class="envelope-paper"></div>
+
+                    <div class="envelope-front"></div>
+
+                    <div class="envelope-flap"></div>
+
+                    <div class="envelope-seal">
+                        ❤️
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button type="button" id="openButton" class="primary-btn">
+                Open Your Letter &nbsp; ♡
+            </button>
+
+            <p class="text-xs text-pink-400 mt-5 tracking-wide">
+                Take your time reading this.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- LETTER MODAL -->
+    <div class="letter-overlay" id="letterOverlay">
+
+        <article class="letter-card">
+
+            <button type="button" class="close-btn" id="closeButton" aria-label="Close letter">
+                &times;
+            </button>
+
+            <div class="letter-content">
+
+                <!-- LETTER HEADER -->
+                <header class="text-center mb-10 clear-both">
+
+                    <p class="uppercase tracking-[4px] text-[10px] text-pink-400 mb-5">
+                        A message I wanted you to read
+                    </p>
+
+                    <div class="text-4xl mb-3">💌</div>
+
+                    <h2 class="script text-5xl md:text-6xl text-pink-700">
+                        My Dearest Rye
+                    </h2>
+
+                    <div class="divider">─── ♡ ───</div>
+
+                </header>
+
+                <!-- LETTER CONTENT -->
+                <div>
+
+                    <p class="letter-paragraph">
+                        My dearest Rye,
+                    </p>
+
+                    <p class="letter-paragraph">
+                        Rye, I know sobrang sakit ng mga pinaranas ko sa'yo,
+                        and I know na hindi sapat ang sorry para mabura lahat
+                        ng sakit na naidulot ko. I'm truly sorry for lying to you.
+                        Hindi mo deserve na lokohin, paasahin, or bigyan ng
+                        dahilan para pagdudahan ang mga bagay na dapat
+                        pinaniniwalaan mo. You trusted me, and I failed to
+                        protect that trust. I know na kasalanan ko 'yon,
+                        and I won't make excuses for what I did.
+                    </p>
+
+                    <p class="letter-paragraph">
+                        Sobrang nagmahal lang naman ako, gusto kitang mahalin,
+                        gusto kita, mahal kita. Pero naiintindihan ko na tama ka.
+                        Mali ito kung itutuloy natin ang bagay na alam nating
+                        hindi dapat. As much as I want to keep holding on,
+                        I also understand na hindi lahat ng gusto natin ay tama,
+                        and sometimes loving someone means accepting the things
+                        we don't want to accept.
+                    </p>
+
+                    <p class="letter-paragraph">
+                        Pasensya na rin sa mga bagay na nasabi ng ate ko.
+                        Hindi niya rin alam ang buong sitwasyon, at hindi niya
+                        alam ang lahat ng nangyari. I know that it may have
+                        added more pain to what you're already feeling.
+                        I'm thankful kay Isha dahil inexplain niya ang lahat
+                        kay ate. Pero gusto kong malaman mo na whatever
+                        happened, I take responsibility for my own actions.
+                        Hindi ko isisisi sa iba ang mga pagkakamali ko. And also
+                        wag ka mag alala kay ate alam nya nang lahat, nag sisisi
+                        sya sa mga nasabi nya sayo, nadala lang sya ng emotion nya 
+                        at dagdag pa ang hindi nya alam ang buong situation.
+                    </p>
+
+                    <p class="letter-paragraph">
+                        Rye, <strong>you are the brightest light in my darkest
+                            days.</strong> During the times when everything felt
+                        heavy, when I couldn't even find a reason to smile,
+                        you came into my life and made things feel a little
+                        less difficult. You brought warmth into the days I
+                        thought would always be gray. You became the light
+                        I never knew I needed, and I'll always be grateful
+                        for that. I'm sorry kung sa halip na maging light din
+                        ako sa buhay mo, naging dahilan pa ako ng mga araw
+                        na nasasaktan ka. You deserved the same warmth,
+                        happiness, and comfort that you gave me. I'm sorry
+                        I failed to give you that.
+                    </p>
+
+                    <p class="letter-paragraph">
+                        I'm sorry kung ito ang naging sukli ng pagmamahal
+                        na ibinigay mo sa akin. Kung puro sakit na lang ang
+                        naibalik ko sa lahat ng kabutihan at pagmamahal na
+                        ipinakita mo. I wish I had made better choices.
+                        I wish I had been more honest. You deserved the truth
+                        from me, even when it was difficult to tell.
+                    </p>
+
+                    <p class="letter-paragraph">
+                        And you know what, Rye? <strong>If I always see
+                            the color pink in this world, ikaw agad ang
+                            maaalala ko.</strong> I don't think I'll ever look
+                        at pink the same way again, because somehow,
+                        you became a part of that color in my world.
+                        Sa simpleng bagay na 'yon, I know there will always
+                        be a little reminder of you.
+                    </p>
+
+                    <p class="letter-paragraph">
+                        You'll always be my <strong>Jigglypuff to my
+                            Snorlax.</strong> My little Jigglypuff, the one
+                        who made my Snorlax's world a little happier.
+                        It's one of those little things about us that
+                        I know I'll always smile about whenever I remember it.
+                    </p>
+
+                    <p class="letter-paragraph">
+                        I don't know what happens after this, and I don't
+                        want to make promises just to make things feel better.
+                        I won't ask you to forget what happened, and I won't
+                        expect you to forgive me immediately. You have every
+                        right to feel hurt, disappointed, or even angry at me.
+                        I just hope that someday, when the pain isn't as heavy
+                        anymore, you'll remember that what I felt for you was
+                        real, even though I failed to show it in the way you
+                        deserved.
+                    </p>
+
+                    <p class="letter-paragraph">
+                        Thank you, Rye, for the love, patience, happiness,
+                        and memories. Thank you for being there during
+                        the times when I needed someone. I'm sorry that
+                        I wasn't always the person you needed me to be.
+                    </p>
+
+                    <!-- THREE PICTURE GALLERY -->
+                    <section class="gallery-section">
+
+                        <div class="gallery-heading">
+
+                            <h3>Little Pieces of Us</h3>
+
+                            <p>
+                                A few memories I'll always treasure ♡
+                            </p>
+
+                        </div>
+                        <div class="photo-gallery">
+
+                            <!-- PHOTO 1 -->
+                            <div class="photo-item">
+
+                                <div class="photo-frame">
+
+                                    <img src="assets/images/img (1).png" alt="Our first memory" loading="lazy">
+
+                                </div>
+
+                                <p class="photo-caption">
+                                    A memory ♡
+                                </p>
+
+                            </div>
+
+                            <!-- PHOTO 2 -->
+                            <div class="photo-item">
+
+                                <div class="photo-frame">
+
+                                    <img src="assets/images/img (2).png" alt="A special moment" loading="lazy">
+
+                                </div>
+
+                                <p class="photo-caption">
+                                    A moment 💗
+                                </p>
+
+                            </div>
+
+                            <!-- PHOTO 3 -->
+                            <div class="photo-item">
+
+                                <div class="photo-frame">
+
+                                    <img src="assets/images/img (3).png" alt="A favorite memory" loading="lazy">
+
+                                </div>
+
+                                <p class="photo-caption">
+                                    Always remembered 🌸
+                                </p>
+
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <p class="letter-paragraph">
+                        I'm genuinely sorry for hurting you. I hope life
+                        treats you gently, and I hope you find the happiness
+                        and peace you deserve.
+                    </p>
+
+                </div>
+
+                <!-- CLOSING -->
+                <div class="divider">─── ♡ ───</div>
+
+                <div class="final-message">
+
+                    <p class="text-xs tracking-[3px] uppercase text-pink-400 mb-4">
+                        One last thing
+                    </p>
+
+                    <h3>
+                        I'm Sorry, Rye. ❤️
+                    </h3>
+
+                    <p class="serif italic text-sm leading-7 text-pink-800 mt-4">
+                        Whenever I see pink, I'll remember you.
+                        And somewhere in my little world,
+                        you'll always be my Jigglypuff.
+                    </p>
+
+                    <div class="text-3xl mt-5">
+                        🌸 💗 💤
+                    </div>
+
+                </div>
+
+                <!-- SIGNATURE -->
+                <div class="text-right mt-10 mb-5">
+
+                    <p class="serif italic text-sm text-gray-500">
+                        With all my sincerity,
+                    </p>
+
+                    <h3 class="script text-4xl text-pink-600 mt-2">
+                        Your Snorlax. ❤️
+                    </h3>
+
+                </div>
+
+                <div class="text-center mt-8">
+
+                    <p class="text-[10px] tracking-[3px] uppercase text-pink-300">
+                        Written with a sincere heart
+                    </p>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+
+    <!-- PHOTO PREVIEW LIGHTBOX: kept outside the scrolling letter modal -->
+    <div class="photo-lightbox" id="photoLightbox" aria-hidden="true">
+        <div class="lightbox-content" role="dialog" aria-modal="true" aria-label="Photo preview">
+            <button type="button" class="lightbox-close" id="lightboxClose"
+                aria-label="Close photo preview">&times;</button>
+            <img id="lightboxImage" src="" alt="Photo preview">
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="fixed bottom-4 left-0 w-full text-center footer z-10">
+        MADE WITH LOVE &nbsp; ♡
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const envelope = document.getElementById('envelope');
+        const wrapper = document.getElementById('envelopeWrapper');
+        const openButton = document.getElementById('openButton');
+        const overlay = document.getElementById('letterOverlay');
+        const closeButton = document.getElementById('closeButton');
+
+        let isOpened = false;
+        let heartInterval = null;
+
+        // Open envelope and show letter
+        function openLetter() {
+
+            if (isOpened) {
+                overlay.classList.add('show');
+                return;
+            }
+
+            isOpened = true;
+
+            envelope.classList.add('open');
+
+            openButton.innerHTML = 'Read Your Letter &nbsp; ❤️';
+
+            createParticles();
+
+            setTimeout(() => {
+                overlay.classList.add('show');
+            }, 850);
+
+        }
+
+        // Close letter
+        function closeLetter() {
+
+            overlay.classList.remove('show');
+
+        }
+
+        // Event listeners
+        openButton.addEventListener('click', openLetter);
+
+        wrapper.addEventListener('click', openLetter);
+
+        closeButton.addEventListener('click', closeLetter);
+
+        // Close by clicking outside the letter
+        overlay.addEventListener('click', (event) => {
+
+            if (event.target === overlay) {
+                closeLetter();
+            }
+
+        });
+
+
+        // Floating hearts and petals
+        function createParticles() {
+
+            if (heartInterval) return;
+
+            const particles = [
+                '💗', '💕', '♡', '🌸', '✨', '💖'
+            ];
+
+            heartInterval = setInterval(() => {
+
+                const particle = document.createElement('div');
+
+                particle.classList.add('particle');
+
+                particle.innerText =
+                    particles[Math.floor(Math.random() * particles.length)];
+
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.bottom = '-30px';
+
+                particle.style.fontSize =
+                    (12 + Math.random() * 18) + 'px';
+
+                particle.style.animationDuration =
+                    (5 + Math.random() * 5) + 's';
+
+                document.body.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 10000);
+
+            }, 650);
+
+        }
+
+
+        // ===================================
+        // PHOTO PREVIEW LIGHTBOX
+        // ===================================
+
+        const photoFrames = document.querySelectorAll('.photo-frame');
+        const photoLightbox = document.getElementById('photoLightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxClose = document.getElementById('lightboxClose');
+
+        // Open image preview
+        photoFrames.forEach((frame) => {
+
+            frame.addEventListener('click', () => {
+
+                const image = frame.querySelector('img');
+                const caption = frame.parentElement.querySelector('.photo-caption');
+
+                lightboxImage.src = image.src;
+                lightboxImage.alt = image.alt;
+
+                lightboxCaption.textContent = caption.textContent.trim();
+
+                photoLightbox.classList.add('active');
+                photoLightbox.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+
+            });
+
+        });
+
+        // Close preview
+        function closePhotoPreview() {
+
+            photoLightbox.classList.remove('active');
+            photoLightbox.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+
+        }
+
+        // Close button
+        lightboxClose.addEventListener('click', closePhotoPreview);
+
+        // Click outside image to close
+        photoLightbox.addEventListener('click', (event) => {
+
+            if (event.target === photoLightbox) {
+                closePhotoPreview();
+            }
+
+        });
+
+        // Escape closes only the topmost open layer.
+        document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape') return;
+
+            if (photoLightbox.classList.contains('active')) {
+                closePhotoPreview();
+            } else if (overlay.classList.contains('show')) {
+                closeLetter();
+            }
+        });
+
+
+    </script>
+
+</body>
+
+</html>
